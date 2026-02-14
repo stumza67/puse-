@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puse ❤️ My Person</title>
+
+<style>
+:root{
+  --pink:#ff6fb1;
+  --purple:#7b4cff;
+  --soft:#fff0f7;
+}
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top, var(--soft), #ffd1e8 40%, #e7dbff 80%);
+  color:#3a0b2e;
+}
+header{text-align:center;padding:40px 16px;}
+header h1{color:var(--pink);font-size:clamp(28px,6vw,48px);}
+header p{max-width:700px;margin:auto;font-size:18px;}
+
+.card{
+  max-width:900px;
+  margin:20px auto;
+  background:rgba(255,255,255,.9);
+  border-radius:24px;
+  padding:28px;
+  box-shadow:0 30px 80px rgba(123,76,255,.18);
+}
+
+.question{margin:25px 0;}
+.actions{display:flex;gap:12px;flex-wrap:wrap;}
+button{
+  border:none;
+  padding:12px 22px;
+  border-radius:999px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+}
+.yes{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;}
+.no{background:#ffd6e3;color:#8a2457;}
+.reaction{min-height:80px;text-align:center;font-size:60px;}
+
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Puse 💕</h1>
+<p>You’re not far away. You’re right here — and I don’t take that for granted.</p>
+</header>
+
+<section class="card">
+
+<div class="question">
+<h3>Do you notice how I look at you when you’re not paying attention?</h3>
+<div class="actions">
+<button class="yes">You do that? 😌</button>
+<button class="no">Maybe I missed it 👀</button>
+</div>
+<div class="reaction"></div>
+</div>
+
+<div class="question">
+<h3>When we laugh together, do you feel how real this is?</h3>
+<div class="actions">
+<button class="yes">I feel it ❤️</button>
+<button class="no">Tell me more 🥺</button>
+</div>
+<div class="reaction"></div>
+</div>
+
+<div class="question">
+<h3>Puse… can we keep building this, step by step? 🌹</h3>
+<div class="actions">
+<button class="yes" id="finalYes">Yes, let’s grow ❤️</button>
+<button class="no">Convince me 😏</button>
+</div>
+<div class="reaction"></div>
+</div>
+
+</section>
+
+<section class="card hidden" id="secret">
+<h2 style="text-align:center;color:#ff6fb1">
+You’re not just my Valentine… you’re my everyday choice 💖
+</h2>
+
+<p style="text-align:center;font-size:18px;line-height:1.8;margin-top:20px">
+Being with you isn’t about big speeches or perfect moments. <br><br>
+
+It’s about the small things —  
+the way you smile,  
+the way you talk,  
+the way you exist so naturally in my life. <br><br>
+
+I don’t want temporary.  
+I don’t want games.  
+I want something steady. Something honest. Something real. <br><br>
+
+And Puse… I see that with you.
+</p>
+
+<p style="text-align:center;margin-top:20px;">
+<a href="https://wa.me/?text=I%20want%20something%20real%20with%20you%20too%20❤️"
+target="_blank">
+<button>💬 Tell me you feel it too</button>
+</a>
+</p>
+
+</section>
+
+<footer style="text-align:center;padding:24px;">
+With intention. With presence. With you. ❤️
+</footer>
+
+<script>
+document.querySelectorAll('.question').forEach(q=>{
+  const yes=q.querySelector('.yes');
+  const no=q.querySelector('.no');
+  const reaction=q.querySelector('.reaction');
+
+  yes.onclick=()=>reaction.textContent='💞✨';
+  no.onclick=()=>reaction.textContent='😏💭';
+});
+
+document.getElementById('finalYes').onclick=()=>{
+  document.getElementById('secret').style.display='block';
+  document.getElementById('secret').scrollIntoView({behavior:'smooth'});
+};
+</script>
+
+</body>
+</html>
